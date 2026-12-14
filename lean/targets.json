@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-211256-B1F5-PreorderPolytopeLatticePointPosetCohenMacaulayness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9c7d0ce5324cdd0f61db9c33139b91804737df34811c966e34418e49dee73a69",
+      "source": {
+        "revision": "14e652e48375d84d59c1970d712ee1e14db6f39f",
+        "path": "README.md",
+        "sha256": "31e2b8281721f50e1c730d9c6feb247105d317aad6e7d5a177b82986a28d4e8d",
+        "authors": [
+          "Christos A. Athanasiadis",
+          "Frédéric Chapoton"
+        ],
+        "locator": "Printed page thirteen, Section Four, subsection Three, Question Four dot Six, second question.",
+        "prior_credit": "Athanasiadis and Chapoton prove the case with a greatest equivalence class in the discussion following Proposition Four dot Five. Trureturing formalizes pure shellability for every finite preorder and derives the general Cohen–Macaulay conclusion in prose using Björner’s theorem."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every preorder $\\tau$ on a nonempty finite set $E$, is the order complex $\\Delta(P_\\tau)$ Cohen–Macaulay over the integers and over every field?\n\nEquivalently, for every face $F$ of $\\Delta(P_\\tau)$, including the empty face, every coefficient ring $R$ that is either $\\mathbb{Z}$ or a field, and every integer $j$ with $-1\\le j<\\dim\\operatorname{lk}_{\\Delta(P_\\tau)}F$, does\n$$\n\\widetilde{H}_j\\bigl(\\operatorname{lk}_{\\Delta(P_\\tau)}F;R\\bigr)=0\n$$\nhold? The reduced homology in degrees below minus one vanishes by definition.",
+          "title": "Cohen–Macaulayness of the lattice-point posets of preorder polytopes",
+          "value": "Cohen–Macaulayness controls the reduced homology of the link of every chain in the lattice-point poset, including the empty chain. The integral and arbitrary field formulations cover all coefficient characteristics."
+        },
+        "zh": {
+          "statement": "对非空有限集 $E$ 上的每个预序 $\\tau$，格点偏序集的序复形 $\\Delta(P_\\tau)$ 在整数环和每个域上都是 Cohen–Macaulay 的吗？\n\n等价地，对 $\\Delta(P_\\tau)$ 的每个面 $F$（包括空面）、每个系数环 $R$（整数环 $\\mathbb{Z}$ 或任意域），以及每个满足 $-1\\le j<\\dim\\operatorname{lk}_{\\Delta(P_\\tau)}F$ 的整数 $j$，是否都有\n$$\n\\widetilde{H}_j\\bigl(\\operatorname{lk}_{\\Delta(P_\\tau)}F;R\\bigr)=0?\n$$\n小于负一的次数上的约化同调按定义为零。",
+          "title": "预序多面体的格点偏序集的 Cohen–Macaulay 性",
+          "value": "Cohen–Macaulay 性约束格点偏序集中每条链的链接的约化同调，包括空链的链接。整数环和任意域的表述涵盖所有系数特征。"
+        }
+      }
+    }
+  }
 }
