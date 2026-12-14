@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every preorder $\\tau$ on a nonempty finite set $E$",
+      "id": "preorder-domain",
+      "lean_fragment": "∀ (E : Type u) [Fintype E] [Preorder E] [Nonempty E]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_\\tau=\\left\\{a\\in\\mathbb{Z}_{\\geq 0}^{E}:\\ \\sum_{e\\in I}a_e\\le |I|\\ \\text{for every order ideal } I\\right\\},",
+      "id": "ideal-lattice-points",
+      "lean_fragment": "{a : E → ℕ //\n      ∀ I : Finset E, (∀ ⦃x y : E⦄, x ≤ y → y ∈ I → x ∈ I) →\n        ∑ x ∈ I, a x ≤ I.card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is one coordinate for each element of $E$, including elements equivalent under $\\tau$. The faces of the full order complex $\\Delta(P_\\tau)$ are the chains of $P_\\tau$, including the empty chain.",
+      "id": "coordinatewise-chains",
+      "lean_fragment": "∀ a ∈ S, ∀ b ∈ S, a.val ≤ b.val ∨ b.val ≤ a.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a face $F$, its link consists of all faces $S$ disjoint from $F$ such that $F\\cup S$ is a face.",
+      "id": "all-face-links",
+      "lean_fragment": "∀ F : Finset Vertex, IsFace F →\n        let IsLinkFace (S : Finset Vertex) : Prop :=\n          Disjoint F S ∧ IsFace (F ∪ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension of the link is the largest cardinality of one of its faces minus one.",
+      "id": "below-link-dimension",
+      "lean_fragment": "∃ S : Finset Vertex, IsLinkFace S ∧ n < S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "over the integers and over every field?",
+      "id": "integer-and-field-coefficients",
+      "lean_fragment": "CohenMacaulayOver (ULift.{v} ℤ) ∧\n      ∀ (K : Type v) [Field K], CohenMacaulayOver K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widetilde{H}_j\\bigl(\\operatorname{lk}_{\\Delta(P_\\tau)}F;R\\bigr)=0",
+      "id": "augmented-boundary",
+      "lean_fragment": "∑ vertex ∈ simplex.val,\n              if simplex.val.erase vertex = face.val then\n                let earlier := simplex.val.filter fun w => w.val ≤ vertex.val ∧ w ≠ vertex\n                (-1 : R) ^ earlier.card * coefficient\n              else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $j$ with $-1\\le j<\\dim\\operatorname{lk}_{\\Delta(P_\\tau)}F$",
+      "id": "exactness-degree-minus-one",
+      "lean_fragment": "BelowTop 0 → ∀ chain : Simplex 0 →₀ R, IsBoundary 0 chain",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does\n$$\n\\widetilde{H}_j\\bigl(\\operatorname{lk}_{\\Delta(P_\\tau)}F;R\\bigr)=0\n$$\nhold?",
+      "id": "exactness-nonnegative-degrees",
+      "lean_fragment": "∀ n : ℕ, BelowTop (n + 1) →\n          ∀ chain : Simplex (n + 1) →₀ R,\n            (∀ face : Simplex n, boundaryCoefficient n chain face = 0) →\n            IsBoundary (n + 1) chain",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14e652e48375d84d59c1970d712ee1e14db6f39f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses Cohen–Macaulayness by requiring every cycle below the dimension of each face link to be a boundary, with integer coefficients and coefficients in every field. The supplied Lean theorem establishes pure shellability, and the cited implication supplies the mathematical answer.",
+      "credit": "Christos A. Athanasiadis and Frédéric Chapoton posed the question and established the greatest-equivalence-class case. Trureturing formalized pure shellability for all finite preorders and recorded the general Cohen–Macaulay consequence using Anders Björner’s theorem.",
+      "motivation": "Athanasiadis and Chapoton study the topology of the chains of lattice points in a preorder polytope. After establishing Cohen–Macaulayness when the preorder has a greatest equivalence class, they ask whether it holds for every preorder.",
+      "statement": "For every preorder $\\tau$ on a nonempty finite set $E$, is the order complex $\\Delta(P_\\tau)$ Cohen–Macaulay over the integers and over every field?\n\nEquivalently, for every face $F$ of $\\Delta(P_\\tau)$, including the empty face, every coefficient ring $R$ that is either $\\mathbb{Z}$ or a field, and every integer $j$ with $-1\\le j<\\dim\\operatorname{lk}_{\\Delta(P_\\tau)}F$, does\n$$\n\\widetilde{H}_j\\bigl(\\operatorname{lk}_{\\Delta(P_\\tau)}F;R\\bigr)=0\n$$\nhold? The reduced homology in degrees below minus one vanishes by definition.",
+      "title": "Cohen–Macaulayness of the lattice-point posets of preorder polytopes"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求每个面链接中低于该链接维数的循环都是边界，系数取整数环和所有域。随附的 Lean 定理给出纯可壳性，所引用的经典蕴含给出这一问题的数学答案。",
+      "credit": "Christos A. Athanasiadis 与 Frédéric Chapoton 提出问题并证明最大等价类的情形。Trureturing 形式化了所有有限预序的纯可壳性，并引用 Anders Björner 的定理写出一般的 Cohen–Macaulay 推论。",
+      "motivation": "Athanasiadis 与 Chapoton 研究预序多面体格点所成链的拓扑。他们证明具有最大等价类时的 Cohen–Macaulay 性，进而询问这一性质是否对所有预序成立。",
+      "statement": "对非空有限集 $E$ 上的每个预序 $\\tau$，格点偏序集的序复形 $\\Delta(P_\\tau)$ 在整数环和每个域上都是 Cohen–Macaulay 的吗？\n\n等价地，对 $\\Delta(P_\\tau)$ 的每个面 $F$（包括空面）、每个系数环 $R$（整数环 $\\mathbb{Z}$ 或任意域），以及每个满足 $-1\\le j<\\dim\\operatorname{lk}_{\\Delta(P_\\tau)}F$ 的整数 $j$，是否都有\n$$\n\\widetilde{H}_j\\bigl(\\operatorname{lk}_{\\Delta(P_\\tau)}F;R\\bigr)=0?\n$$\n小于负一的次数上的约化同调按定义为零。",
+      "title": "预序多面体的格点偏序集的 Cohen–Macaulay 性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-211256-B1F5-PreorderPolytopeLatticePointPosetCohenMacaulayness",
+  "review_scope": {
+    "boundary_cases": "E 为单点时格点偏序为二元链。F 为空面时链接是全复形。F 为极大面时链接只有空面，维数为负一，所要求的次数区间为空。非空链接的负一次由顶点到空面的增广边界覆盖。维数等号处在条件之外。",
+    "correspondence": {
+      "conclusion": "每个所考察链接的约化同调在指定次数消失。冻结目标用增广单纯链复形的逐次数正合性表述，每个循环都有一个高一维链作为边界原像。",
+      "correspondence": "Target 第 9 行量化基集与预序，第 10–14 行定义格点和链，第 15–22 行量化所有链面并定义链接、单纯形及次数界，第 23–38 行给出有向边界和逐次数的正合性，第 40–41 行量化整数系数与所有域。源文前段给出系数范围，链接同调条件是 Cohen–Macaulay 性的标准组合拓扑表述。",
+      "definitions": "印刷页第 2 页公式 (2) 定义预序多面体的非负坐标和对每个序理想的和界。第 4 页第 2.1–2.2 节规定基集有限且非空，并定义预序与向下封闭的序理想。第 9 页第 3.3 节给出 Pτ 的逐坐标序。README 第 19–24 行把这些定义与全序复形和链接定义合写。https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=9",
+      "hypotheses": "E 是任意非空有限集，τ 是其任意预序。每个基集元素有独立坐标。对全序复形的每个链面 F 和指定的每个系数环 R，考察 F 的链接在严格低于自身维数的所有次数。",
+      "reviewer": "site-review-WuAgCHoJiAQFHJu4tihwMO5mabJVBirYRGIOwRIKlyw",
+      "scope": "第二问是原作者单列的普遍命题。论文给出最大等价类的特例。固定 Trureturing 声明 PreorderShelling.result 证明第一问所需的纯壳序，档案用 Björner 的经典蕴含得出第二问的肯定答案。随附材料对第二问的 Lean 实施为命题定义，完整 Lean 证明仍缺。https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L24-L36 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L486 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/athanasiadis-chapoton-2026-question-4-6-shellability.md#L66-L76 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "source_statement": "Christos A. Athanasiadis 与 Frédéric Chapoton 在《Polytopes and posets associated to preorders》arXiv:2605.26916v1 第 4.3 节印刷页与 PDF 第 13 页，问题 4.6 第二问写道 “Is it Cohen–Macaulay for every preorder τ ?” 其中 it 指同一题第一问的格点偏序集 Pτ。紧邻前段明确系数为整数环与任意域，并给出具有最大等价类时的肯定结论。https://arxiv.org/pdf/2605.26916v1#page=1 https://arxiv.org/pdf/2605.26916v1#page=12 https://arxiv.org/pdf/2605.26916v1#page=13"
+    },
+    "dependencies": "Target 直接导入 Mathlib，使用 Finset、逐点序、有限和、Finsupp、ULift 与环和域结构。约化同调读出依赖有限有序单纯形的增广边界公式。已有书面结论使用固定的纯壳序定理和纯可壳复形的 Cohen–Macaulay 性。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.md#L7-L33 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+    "domains": "E 和系数域分别使用独立的 Lean 宇宙。格点是 E 到自然数的函数，链面是格点的有限子集，链系数属于提升后的整数环或任意域。第 n 个按顶点数索引的链模对应同调次数 n−1。",
+    "nonvacuity": "零向量和全一向量对每个 E 都满足全部和界。E 非空时两者不同且逐坐标可比，空面的链接至少含一条边。二元离散预序没有最大等价类，仍在目标范围内。其格点组成四元布尔格，最小元和最大元构成的链面的链接有两个孤立顶点，说明最高次数可以有非零约化同调。",
+    "preparer": "site-publication-14e652e48375d84d59c1970d712ee1e14db6f39f",
+    "reviewer": "site-review-WuAgCHoJiAQFHJu4tihwMO5mabJVBirYRGIOwRIKlyw",
+    "source_sha256": "31e2b8281721f50e1c730d9c6feb247105d317aad6e7d5a177b82986a28d4e8d",
+    "target_digest": "9c7d0ce5324cdd0f61db9c33139b91804737df34811c966e34418e49dee73a69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christos A. Athanasiadis",
+      "Frédéric Chapoton"
+    ],
+    "locator": "Printed page thirteen, Section Four, subsection Three, Question Four dot Six, second question.",
+    "path": "README.md",
+    "prior_credit": "Athanasiadis and Chapoton prove the case with a greatest equivalence class in the discussion following Proposition Four dot Five. Trureturing formalizes pure shellability for every finite preorder and derives the general Cohen–Macaulay conclusion in prose using Björner’s theorem.",
+    "revision": "14e652e48375d84d59c1970d712ee1e14db6f39f",
+    "sha256": "31e2b8281721f50e1c730d9c6feb247105d317aad6e7d5a177b82986a28d4e8d"
+  },
+  "source_digest": "31e2b8281721f50e1c730d9c6feb247105d317aad6e7d5a177b82986a28d4e8d",
+  "sources": {
+    "README.md": {
+      "sha256": "31e2b8281721f50e1c730d9c6feb247105d317aad6e7d5a177b82986a28d4e8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u v\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (E : Type u) [Fintype E] [Preorder E] [Nonempty E],\n    let Vertex := {a : E → ℕ //\n      ∀ I : Finset E, (∀ ⦃x y : E⦄, x ≤ y → y ∈ I → x ∈ I) →\n        ∑ x ∈ I, a x ≤ I.card}\n    let IsFace (S : Finset Vertex) : Prop :=\n      ∀ a ∈ S, ∀ b ∈ S, a.val ≤ b.val ∨ b.val ≤ a.val\n    let CohenMacaulayOver (R : Type v) [CommRing R] : Prop :=\n      ∀ F : Finset Vertex, IsFace F →\n        let IsLinkFace (S : Finset Vertex) : Prop :=\n          Disjoint F S ∧ IsFace (F ∪ S)\n        -- A face with n vertices has simplicial degree n - 1.\n        let Simplex (n : ℕ) := {S : Finset Vertex // IsLinkFace S ∧ S.card = n}\n        let BelowTop (n : ℕ) : Prop :=\n          ∃ S : Finset Vertex, IsLinkFace S ∧ n < S.card\n        let boundaryCoefficient (n : ℕ) (chain : Simplex (n + 1) →₀ R)\n            (face : Simplex n) : R :=\n          chain.sum fun simplex coefficient =>\n            ∑ vertex ∈ simplex.val,\n              if simplex.val.erase vertex = face.val then\n                let earlier := simplex.val.filter fun w => w.val ≤ vertex.val ∧ w ≠ vertex\n                (-1 : R) ^ earlier.card * coefficient\n              else 0\n        let IsBoundary (n : ℕ) (chain : Simplex n →₀ R) : Prop :=\n          ∃ preimage : Simplex (n + 1) →₀ R,\n            ∀ face : Simplex n, boundaryCoefficient n preimage face = chain face\n        (BelowTop 0 → ∀ chain : Simplex 0 →₀ R, IsBoundary 0 chain) ∧\n        ∀ n : ℕ, BelowTop (n + 1) →\n          ∀ chain : Simplex (n + 1) →₀ R,\n            (∀ face : Simplex n, boundaryCoefficient n chain face = 0) →\n            IsBoundary (n + 1) chain\n    -- Lift the integers to the universe of the coefficient fields.\n    CohenMacaulayOver (ULift.{v} ℤ) ∧\n      ∀ (K : Type v) [Field K], CohenMacaulayOver K\n",
+    "state": "preparing",
+    "target_digest": "9c7d0ce5324cdd0f61db9c33139b91804737df34811c966e34418e49dee73a69"
+  },
+  "target_id": "proposition"
+}
