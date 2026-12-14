@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单元素基集满足假设。空基集缺少 Nonempty 实例。含多个极大等价类以及有不同但等价元素的预序均在范围内。",
+      "clause": "preorder-domain",
+      "conclusion": "任取 E 与 τ 后，结论同时约束其格点序复形在整数系数与任意域系数上的同调。推导可对同一 E 和 τ 专门化固定的纯壳定理。",
+      "definitions": "原文第 2.2 节的预序是自反、传递的二元关系。互相可比的等价元素仍分别属于同一个基集类型。",
+      "dependencies": "依赖 Lean 的 Fintype、Preorder 和 Nonempty。固定 PreorderShelling.claim 对每个有限预序均量化，因此包含题设所取的每个 E。",
+      "hypotheses": "有限性与非空性来自论文约定。原文第二问的 every preorder 沿用该约定。最大等价类仅是前段特例的假设。",
+      "nonvacuity": "取两个元素并令 x ≤ y 当且仅当 x = y，得到无最大等价类的非空有限预序，该例在全称量词下必须覆盖。",
+      "quantifiers": "对每种有限非空类型 E 以及其上的每个 Preorder 实例作全称量化。Fintype 提供有限枚举，Nonempty 保证 E 具有元素，Preorder 允许每个自反且传递的关系。",
+      "scope_and_credit": "逐字证据在 README 第 5 行和 Target 第 9 行。源量词来自 Athanasiadis 与 Chapoton 第 2.1–2.2 节和问题 4.6 第二问。https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L473-L478",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空理想给出 0 ≤ 0。全集 E 总是序理想，故总和至多 |E|，每个坐标也至多 |E|，从而格点集合有限。",
+      "clause": "ideal-lattice-points",
+      "conclusion": "由 a : E → ℕ 保证逐坐标非负，再施加全部序理想界，所得 subtype 与 Qτ 的格点一一对应。反向从任一格点逐坐标取其自然数值，原实数不等式与自然数和界等价。",
+      "definitions": "非负整数嵌入实数后恰为实数非负象限的整数格点。由于 E 有限，每个序理想唯一表示为 E 的一个 Finset。Finset 求和和 I.card 对应原文的和及基数。",
+      "dependencies": "使用 Finset、自然数有限和、子类型和自然数到实数的保序嵌入。第一问引用稿以 1 的乘法恒等式将相同条件对到 MatrixEhrhartZeta.Point 1。",
+      "hypotheses": "同一 τ 用于全部序理想的向下封闭条件。预序等价类的元素同时属于一个序理想时，每个元素各自贡献一项。伸缩固定为一。",
+      "nonvacuity": "零向量和全一向量总可行。若 E 的两个元素互相等价，只有空集和全集是理想，(2,0) 与 (0,2) 都可行且各自是不同格点。",
+      "quantifiers": "每个可能的格点是一个完整坐标函数 a。对每个有限子集 I，若对所有 x ≤ y 和 y ∈ I 可推出 x ∈ I，则要求在 I 上的坐标和不超过 I 的基数。",
+      "scope_and_credit": "逐字证据在 README 第 21 行和 Target 第 10–12 行。格点条件由原作者公式 (2) 与序理想定义给出。https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/athanasiadis-chapoton-2026-question-4-6-shellability.md#L66-L71",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和任一单点是链面。坐标互有增减的两个格点不可比，不能共同构成二顶点面。",
+      "clause": "coordinatewise-chains",
+      "conclusion": "两两可比恰是全序复形的链面条件。因为限制到 S 后的逐坐标序是全序，后续的有向边界可使用链中唯一递增的顶点排列。",
+      "definitions": "a.val 与 b.val 类型为 E → ℕ。函数类型的次序逐坐标解释。若两个方向都成立，自然数反对称性逐坐标给出相等，再由函数外延性与子类型外延性得到同一格点。",
+      "dependencies": "使用自然数反对称性、函数与子类型外延性、Finset 成员关系。固定壳序的极大面表示与这些有限链对应。",
+      "hypotheses": "面中的每个顶点都来自同一格点 subtype。有限子集没有重复顶点。预序 τ 用于可行性，链的可比性由格点的逐坐标偏序给出。",
+      "nonvacuity": "在二元离散预序下，零向量和全一向量构成链，(1,0) 与 (0,1) 同属格点集合但互不可比。",
+      "quantifiers": "对任一候选有限面 S，任意两个成员 a、b 都必须在逐坐标偏序下可比。",
+      "scope_and_credit": "逐字证据在 README 第 24 行和 Target 第 14 行。README 第 22 行写明逐坐标排序，与原论文第 3.3 节一致。https://arxiv.org/pdf/2605.26916v1#page=9 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.md#L15-L23",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "F 为空时每个链都属于链接。F 极大时只有空面可加入，链接的维数为负一。",
+      "clause": "all-face-links",
+      "conclusion": "IsLinkFace 的条件与标准链接逐面等价。证明壳序传递给链接时，只保留原壳序中包含 F 的极大面并删去 F。任取其中先后的 A、B，原壳序给出 H ∩ B = B 去掉 z 且 z 不属于 A。由于 F ⊆ A，z 不属于 F，所以 H 包含 F，删去 F 后仍给出所需余维一见证。链接中每个极大面都来自一个含 F 的极大面。",
+      "definitions": "Disjoint F S 表示交集为空，IsFace (F ∪ S) 表示并集为链。若并集是链，S 的任意两顶点在并集中，故 S 自身也是链。由链条件和不交条件对取子集封闭可得单纯复形。",
+      "dependencies": "使用有限集不交与并集、链对取子集封闭，以及由有限性得到的向极大面延拓。链接壳序使用固定 claim 的余维一交面条件。",
+      "hypotheses": "对每个 F 使用的格点偏序与全序复形相同。Lean 的蕴含保留空链和所有非空链。",
+      "nonvacuity": "单元素 E 给出一条边。F 取一端点时其链接为另一端点和空面，取整条边时其链接只有空面。",
+      "quantifiers": "任意取 F : Finset Vertex，只要 IsFace F 成立，便要求其链接满足后续条件。每个候选链接面 S 都用同一个 F 检验。",
+      "scope_and_credit": "逐字证据在 README 第 24 行和 Target 第 16–18 行。链接量化将原作者第二问中的 Cohen–Macaulay 性展开为经典同调判据。https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L478-L483 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 0 时没有任何 BelowTop n。m = 1 时只触发 n = 0，对应次数负一。n = m 时无需检验同调消失。",
+      "clause": "below-link-dimension",
+      "conclusion": "给定 m 的定义，存在一个顶点数严格大于 n 的链接面当且仅当 n < m。两边移去同一个一，得 n−1 < m−1，正是冻结题面的严格上界。",
+      "definitions": "每个链接都包含空面，且可用顶点有限。令 m 为链接面顶点数的最大值，则链接维数为 m−1。Simplex n 带有链接面成员证明和顶点数等于 n 的证明。固定纯壳序中全复形的每个极大面含 |E|+1 个顶点，所以在本问题中 m = |E|+1−|F|，因为链接的每个极大面由一个含 F 的极大面删去 F 得到。",
+      "dependencies": "使用格点与面集合的有限性、空链接面的存在、Finset.card、自然数和整数中的严格次序。",
+      "hypotheses": "n 按面中的顶点数计，相关同调次数是整数 n−1。BelowTop 只比较同一 F 的链接里的面。",
+      "nonvacuity": "二元离散预序的格点形成四元布尔格。F 由最小格点与最大格点组成时，链接是两个孤立顶点，维数为零，其零次约化同调为 R。这个例子满足负一次的要求且可以有非零最高次数同调。",
+      "quantifiers": "对固定链面 F 的链接，在每个有意义的顶点数索引 n 上，存在一个更大链接面时才要求该次数的正合性。",
+      "scope_and_credit": "逐字证据在 README 第 24 行和 Target 第 22 行。README 第 7 行给出同一个严格次数限制。严格低于链接维数是经典 Cohen–Macaulay 判据。https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "特征二时负一等于一，成对相反的边界项仍相消。零特征和每个正素数特征都由域量词覆盖。",
+      "clause": "integer-and-field-coefficients",
+      "conclusion": "整数环同构保持链群、边界和正合性，故整数分支的 ULift 保持约化同调消失这一命题。域分支考察各自的同一增广链复形。下面的纯壳序同调推导在两个系数分支都成立。",
+      "definitions": "ULift.{v} ℤ 是整数环在系数宇宙中的同构副本。环同构逐个作用于有限支撑系数，并交换有限和、乘法和边界中的幂。域通过其 CommRing 结构供共同定义使用。",
+      "dependencies": "使用 ULift 上的 CommRing 实例、Field 到 CommRing 的结构及有限支撑链在环同构下的系数变换。",
+      "hypotheses": "冻结题面指定整数环和每个域，特征任意。内部 CohenMacaulayOver 以交换环写公式，外层只要求指明的系数。",
+      "nonvacuity": "整数环、域 ℚ 与二元域都可取。单元素 E 的边在所有这些系数上有相同的增广公式。",
+      "quantifiers": "对每个 E 与 τ 要求一个整数系数结论，并量化每种类型 K : Type v 上的每个 Field 实例。宇宙 v 独立于基集宇宙 u，定义对两者均宇宙多态。",
+      "scope_and_credit": "逐字证据在 README 第 5 行和 Target 第 40–41 行。原作者在问题 4.6 前一段写出 over Z and any field。https://arxiv.org/pdf/2605.26916v1#page=13 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空链的边界系数为零。空面无需再删点，次数负一的出边界映到零。符号公式也适用于特征二。",
+      "clause": "augmented-boundary",
+      "conclusion": "同一删点面接收来自所有原单纯形的带符号贡献，erase 等式选择正确的目标基向量。对两个位置 i < k 连续删点时，两种次序的符号指数为 i+k−1 和 i+k，贡献相消，故边界复合为零。单顶点的删除位置为零，送至空基面时系数保留，给出增广映射。",
+      "definitions": "Simplex n →₀ R 是由 n 顶点单纯形自由生成的链模。删除一个顶点得到面，earlier.card 计算该顶点在递增排列中的零基位置。逐删除贡献用该位置的负一幂乘以原系数。",
+      "dependencies": "使用 Finset.erase、filter、card、Finsupp.sum、有限求和和交换环运算。链接对删点封闭保证目标仍是链接面。",
+      "hypotheses": "每个单纯形都是有限链，所以其中任意两点可比。按逐坐标偏序排列后，w.val ≤ vertex.val 与 w ≠ vertex 正好筛出严格较早的顶点。",
+      "nonvacuity": "若 x < y，一条有向边 [x,y] 的边界是 [y]−[x]。再取增广边界得到 1−1 = 0，检验了符号、低次数映射及循环条件。",
+      "quantifiers": "固定 F、系数环 R 与顶点数 n，对任何由 n+1 顶点链接面生成的有限支撑链及每个 n 顶点的链接面计算该面的边界系数。",
+      "scope_and_credit": "逐字证据在 README 第 9 行和 Target 第 26–30 行。两者由标准增广单纯边界及约化同调的定义联系。此编码展开原作者第二问中的 Cohen–Macaulay 性。https://arxiv.org/pdf/2605.26916v1#page=13 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "链接只有空面时维数为负一，条件不触发。链接至少有一个顶点就能给每个空面系数构造原像。",
+      "clause": "exactness-degree-minus-one",
+      "conclusion": "任取链接顶点，将所给空面系数放在此顶点上，单纯边界在空面的系数恰为该值。因此映射满射。这正表示次数负一的约化同调消失。低于负一的链模为零，题面按定义省去这些次数。",
+      "definitions": "Simplex 0 的唯一基面为空面，对应的链模同构于 R。由单顶点送往空面是增广映射。次数负一向次数负二的边界恒为零，故所有零顶点链都是循环。",
+      "dependencies": "使用空 Finset 的唯一性、链接对取子集封闭、单点有限支撑链和边界在空面上的系数公式。",
+      "hypotheses": "BelowTop 0 等价于链接维数大于负一，进而等价于链接有顶点。IsBoundary 0 要求一个有限支撑原像，其全部边界系数与所给链一致。",
+      "nonvacuity": "单元素 E 时，取全复形的一个顶点为 F，其链接由另一个顶点生成。赋任意系数 r 给这唯一链接顶点，得到边界 r 倍空面。",
+      "quantifiers": "每个 F 的链接若存在至少一个非空面，则对每个有限支撑的零顶点链要求存在一个单顶点链模中的边界原像。",
+      "scope_and_credit": "逐字证据在 README 第 7 行和 Target 第 34 行。次数负一由冻结题面明列，增广边界实现这一约化同调约定。https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 时循环条件是顶点系数和为零，即增广边界为零。d = 0 的链接只有负一次需要处理，d = −1 时无须检验。d ≥ 1 的壳序交至少包含一个顶点，所以 Mayer–Vietoris 中必要的负一次消失也成立。",
+      "clause": "exactness-nonnegative-degrees",
+      "conclusion": "逐系数的循环与边界原像条件恰为边界像等于循环核。数学上可沿链接的壳序添加顶维单纯形。第一张单纯形的约化同调消失。设链接维数为 d ≥ 1，每张后续单纯形与已添加部分的交是非空的一组余维一面的并。若选中全部余维一面，交为边界球面，低于 d−1 的约化同调消失。若选中真子集，可取一张未选中余维一面所遗漏的顶点。所有选中的余维一面含该顶点，因此交集是以它为锥点的锥，约化同调消失。约化 Mayer–Vietoris 正合列在次数 j < d 把新复形的同调夹在先前部分和新单纯形的 j 次同调，与交集的 j−1 次同调之间，两侧均为零。归纳得每个链接在低于其维数的次数同调消失，适用于整数环与任意域。",
+      "definitions": "顶点数 n+1 对应可取任何非负整数的同调次数 n。boundaryCoefficient n 给出通往 n 顶点链模的出边界。IsBoundary (n+1) 使用 n+2 顶点链模中的原像。有限支撑链逐系数相等当且仅当链相等。",
+      "dependencies": "使用增广链复形、核与像的等价条件，以及有限纯壳序到链接的限制。Björner 的经典蕴含给出同一数学结论，固定档案援引它。https://doi.org/10.1090/S0002-9947-1980-0570784-2 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/athanasiadis-chapoton-2026-question-4-6-shellability.md#L66-L76",
+      "hypotheses": "BelowTop (n+1) 给出次数严格小于 F 的链接维数。边界复合为零，故边界像包含于循环核。由纯壳序限制到 F 得到纯壳链接。",
+      "nonvacuity": "单元素 E 且 F 为空时链接是一条边，要求零次约化同调消失。顶点系数和为零的任何链都能写成 r([1]−[0])，即 r 倍有向边的边界。",
+      "quantifiers": "在给定 E、τ、R 和链面 F 后，对所有 n : ℕ，以及每个 n+1 顶点的有限支撑链，若 BelowTop (n+1) 且其出边界的各系数全为零，则要求有一个 n+2 顶点链作为边界原像。",
+      "scope_and_credit": "逐字证据在 README 第 7–11 行和 Target 第 35–38 行。原问题由 Athanasiadis 与 Chapoton 提出，Trureturing 的 Lean 声明给出纯壳序，Cohen–Macaulay 蕴含由 Björner 的定理支持。该声明的类型是纯可壳命题，随附材料中的第二问证明为书面推论。https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L28-L36 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L486 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e932d37acc2dba9b346e5e5115d802c2bd88bcc3f32be37a60266fb72bcf6ef",
+  "repository": "lean4human/L4H-20261214-211256-B1F5-PreorderPolytopeLatticePointPosetCohenMacaulayness",
+  "reviewer_operation": "site-review-WuAgCHoJiAQFHJu4tihwMO5mabJVBirYRGIOwRIKlyw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-211256-B1F5-PreorderPolytopeLatticePointPosetCohenMacaulayness，管理对象 6b205bd8fc3c521eec82b1f5。review-context.json 与 HTTP 200 的 review-envelope.json 正文全等，给出 awaiting_review、修订 1、源提交和 Target 摘要。registered-context.json 的题号、发布修订和固定仓库坐标相符。README 第 1、5–11、15、19–24 行逐字包含登记的英文标题、命题、出处与定义，登记的中英文内容与准备稿一致。登记的 leanStatement 解码后与本席及准备目录的 Target.lean、准备请求的对应字段逐字节相等，包含末尾换行。重新计算的 SHA-256 为 9c7d0ce5324cdd0f61db9c33139b91804737df34811c966e34418e49dee73a69。\n\n重新计算 arXiv:2605.26916v1 原始 PDF 的 SHA-256 为 604c107ce7dba343b9b72d7c5ff01e6519efd8bf19b7678df5e254dcd834b4e4。首页署名 Christos A. Athanasiadis 和 Frédéric Chapoton。第 2 页公式 (2) 给出 Qτ，第 4 页第 2.1–2.2 节给出有限非空基集、预序、等价类和序理想，第 9 页第 3.3 节确认格点逐坐标排序。第 12–13 页第 4.3 节命题 4.5 的陈述以有最小等价类的 τ 开始，证明使用其具有最大等价类的对偶预序。证明后原作者直接写出 Pτ 在 τ 有最大等价类时可壳且在整数环与任意域上 Cohen–Macaulay。问题 4.6 紧接着单列两个普遍问题，第二问的代词指 Pτ，并继承系数范围。题面的全序复形与各链接的同调条件给出该性质的明确读出。https://arxiv.org/pdf/2605.26916v1#page=1 https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=9 https://arxiv.org/pdf/2605.26916v1#page=12 https://arxiv.org/pdf/2605.26916v1#page=13\n\n固定提交 50f87a5ea580d2bba98f99482c9e322ec52522fe 的档案、Library、Lean 源码、Blueprint 和 Golden Frozen 状态的 SHA-256 与 Git blob 均同来源清单。PreorderShelling.claim 给出伸缩一的全序复形所有极大链的等势性，以及带余维一见证的严格全序。PreorderShelling.result 给出该命题的证明，Blueprint 记为 std3。第一问的引用稿 Solution.lean 以 MatrixEhrhartZeta.Point 1 对应同一组序理想和界，并通过极大链与词的对应转移壳序。第二问的书面答案载于固定源码第 28–36 行和档案 Evidence 节，使用 Anders Björner 的经典蕴含。冻结登记将 open-question 归于论文版次的原始提问，并以 prior-solution 引用记载后续数学答案。现有证据支持第二问的数学答案和冻结表述的忠实性。随附材料中第二问的 Lean 对象是命题定义，直接证明该定义的 Lean 实施仍缺。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L24-L36 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L520 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.md#L7-L39 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/athanasiadis-chapoton-2026-question-4-6-shellability.md#L66-L76 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Convexity/athanasiadischapoton2026preorders.md#L35-L42 https://doi.org/10.1090/S0002-9947-1980-0570784-2\n\n实际接受的格式以用户指定的 remark3Item2/remark3Item2 回执核对。response.json 返回 HTTP 200，after.json 状态为 submitted 且修订从 1 变为 2，disclosure.json 的 outcome 为 accepted。对 request.json 除 agentDisclosure 外的内容按键排序并紧凑地以 UTF-8 序列化，所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与回执 requestDigest 相同。响应正文采用同样序列化所得 SHA-256 也与 responseDigest 相同。本证据对应这五个审查载荷字段，采用相同的双语纯文本 reading、review_scope、逐字文本对、逐条审计字段和 supported、matches 取值。参考回执的 agentDisclosure 随其提交记录，本证据记录审查载荷。",
+  "source_digest": "31e2b8281721f50e1c730d9c6feb247105d317aad6e7d5a177b82986a28d4e8d",
+  "target_id": "proposition"
+}
